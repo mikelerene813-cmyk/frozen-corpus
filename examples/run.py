@@ -41,7 +41,12 @@ def main() -> int:
                                meta={"frozen_now": FROZEN_NOW, "seed": 42})
 
     if args.record:
-        snap.save(BASELINE, overwrite=args.force)
+        try:
+            snap.save(BASELINE, overwrite=args.force)
+        except FileExistsError as e:
+            print(e, file=sys.stderr)
+            print("Pass --force if you meant to replace it.", file=sys.stderr)
+            return 2
         print(f"baseline written — {len(snap.records)} records")
         return 0
 

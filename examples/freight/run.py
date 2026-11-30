@@ -36,7 +36,12 @@ def main() -> int:
 
     counts = collections.Counter(v["status"] for v in snap.records.values())
     if args.record:
-        snap.save(BASELINE, overwrite=args.force)
+        try:
+            snap.save(BASELINE, overwrite=args.force)
+        except FileExistsError as e:
+            print(e, file=sys.stderr)
+            print("Pass --force if you meant to replace it.", file=sys.stderr)
+            return 2
         print(f"baseline written: {len(snap.records)} loads {dict(counts)}")
         return 0
 

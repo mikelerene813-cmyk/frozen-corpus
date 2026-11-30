@@ -23,12 +23,25 @@ drift = compare(Snapshot.load("baseline.json"), snap)
 print(drift.report())        # "NO DRIFT"  or every record that moved
 ```
 
+## If you grade model output, this is your problem with different nouns
+
+The corpus is your prompt set. The judgment function is your grader — a score, a label,
+and the sentence justifying it. The baseline is last week's run. Change the rubric,
+change the prompt, change the model, and `compare()` hands you every item whose grade
+moved, including the ones you did not intend to touch. Most of the work in evaluation is
+deciding whether a movement is an improvement. This only guarantees you see all of them
+first.
+
 ## Try it
 
 ```
-python3 examples/run.py --record     # record a baseline over 240 tickets
-python3 examples/run.py              # NO DRIFT
+python3 examples/run.py              # 240 tickets vs the committed baseline — NO DRIFT
+python3 examples/freight/run.py      # 200 loads vs its baseline — NO DRIFT
+python3 tests/test_falsifiable.py    # break every check on purpose, watch them go red
 ```
+
+Both baselines are committed, so `--record` refuses to overwrite one unless you add
+`--force`. That refusal is the point, not an error.
 
 Now change a number in `examples/triage.py` — make `enterprise` weigh 2.1 instead of
 2.0 — and run it again:
@@ -141,13 +154,13 @@ ALL CHECKS PASS — the harness fails when it should
 
 ## Where this came from
 
-I run a night dispatch desk at a trucking company and build logistics software. The
-scoring engine I work on makes tens of thousands of judgments across a board of
-freight — can this truck still make that delivery, by when, and what is the honest
-sentence explaining why. Every one of those is a number a dispatcher acts on at two
-in the morning.
+I run a night dispatch desk at a trucking company. On my own time I build a scoring
+engine of my own — it makes tens of thousands of judgments across a board of freight:
+can this truck still make that delivery, by when, and what is the honest sentence
+explaining why. Every one of those is a number somebody acts on at two in the morning.
 
-Changing one weight in that engine moves things you did not predict. This is the
-pattern I use to find out what, pulled out and made general.
+Changing one weight in my engine moves things I did not predict. I needed a way to see
+what moved, so I wrote this. What is published here is that harness, generalised —
+none of the engine itself, and nothing belonging to any employer.
 
 No dependencies. Python 3.9+. MIT.

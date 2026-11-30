@@ -402,7 +402,7 @@
    "needs_break": false,
    "slack_h": -1.5,
    "status": "late",
-   "why": "Projected 1.5 h past the appointment even before the required 10-hour break is counted. Call the receiver now and look for a recovery driver."
+   "why": "Projected 1.5 h past the appointment — and no break is needed; it is simply short. Call the receiver now and look for a recovery driver."
   },
   "L-7057": {
    "eta_h": 44.46,
@@ -570,7 +570,7 @@
    "needs_break": false,
    "slack_h": -3.33,
    "status": "late",
-   "why": "Projected 3.3 h past the appointment even before the required 10-hour break is counted. Call the receiver now and look for a recovery driver."
+   "why": "Projected 3.3 h past the appointment — and no break is needed; it is simply short. Call the receiver now and look for a recovery driver."
   },
   "L-7081": {
    "eta_h": 41.82,
@@ -619,7 +619,7 @@
    "needs_break": false,
    "slack_h": -0.75,
    "status": "late",
-   "why": "Projected 0.8 h past the appointment even before the required 10-hour break is counted. Call the receiver now and look for a recovery driver."
+   "why": "Projected 0.8 h past the appointment — and no break is needed; it is simply short. Call the receiver now and look for a recovery driver."
   },
   "L-7088": {
    "eta_h": 39.81,
@@ -815,7 +815,7 @@
    "needs_break": false,
    "slack_h": -1.79,
    "status": "late",
-   "why": "Projected 1.8 h past the appointment even before the required 10-hour break is counted. Call the receiver now and look for a recovery driver."
+   "why": "Projected 1.8 h past the appointment — and no break is needed; it is simply short. Call the receiver now and look for a recovery driver."
   },
   "L-7116": {
    "eta_h": 26.12,
@@ -1368,7 +1368,7 @@
    "needs_break": false,
    "slack_h": -1.95,
    "status": "late",
-   "why": "Projected 1.9 h past the appointment even before the required 10-hour break is counted. Call the receiver now and look for a recovery driver."
+   "why": "Projected 1.9 h past the appointment — and no break is needed; it is simply short. Call the receiver now and look for a recovery driver."
   },
   "L-7195": {
    "eta_h": 3.75,
@@ -1403,7 +1403,7 @@
    "needs_break": false,
    "slack_h": -2.58,
    "status": "late",
-   "why": "Projected 2.6 h past the appointment even before the required 10-hour break is counted. Call the receiver now and look for a recovery driver."
+   "why": "Projected 2.6 h past the appointment — and no break is needed; it is simply short. Call the receiver now and look for a recovery driver."
   }
  }
 }
